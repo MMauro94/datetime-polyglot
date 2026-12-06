@@ -20,31 +20,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate Dokka docs
-        run: ./gradlew dokkaGenerateHtml
-
-      - name: Extract current version
-        id: version
-        run: |
-          EXTRACTED_VERSION="$(./gradlew printCurrentVersion --quiet)"
-          echo "Extracted version: $EXTRACTED_VERSION"
-          echo "version=$EXTRACTED_VERSION" >> $GITHUB_OUTPUT
-
-      # IMPORTANT: Checkout of Dokka branch is done AFTER generating docs
-      - name: Checkout dokka branch
-        uses: actions/checkout@v7
-        with:
-          ref: dokka
-          path: dokka
-
-      - name: Store generated docs in dokka branch
-        run: ./gradlew storeDokkaHtml
-
-      - name: Commit dokka branch
-        uses: EndBug/add-and-commit@v11
-        with:
-          cwd: dokka
-          message: Add/update Dokka documentation for v${{ steps.version.outputs.version }}
+      - name: Store Dokka documentation
+        uses: MMauro94/dokka-versioning-gitver/actions/store@v0.1.0
 
   publish:
     needs: build-and-store
