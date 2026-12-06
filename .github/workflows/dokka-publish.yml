@@ -17,25 +17,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Find latest release version
-        id: version
-        run: echo "version=$(./gradlew printLatestReleaseVersion --quiet)" >> $GITHUB_OUTPUT
-
-      - name: Checkout latest release tag
-        run: git checkout v${{ steps.version.outputs.version }}
-
-      # IMPORTANT: Checkout of Dokka branch is done BEFORE generating docs
-      - name: Checkout dokka branch
-        uses: actions/checkout@v7
-        with:
-          ref: dokka
-          path: dokka
+      - name: Publish Dokka documentation
+        uses: MMauro94/dokka-versioning-gitver/actions/publish@v0.1.0
 
       - name: "[Debug] List folders in dokka"
         run: ls -la dokka/stable/*
-
-      - name: Generate Dokka docs
-        run: ./gradlew dokkaGenerateHtml
 
       - name: "[Debug] List folders in generated docs"
         run: ls -la build/dokka/html/*
