@@ -2,8 +2,6 @@ package dev.mmauro.datetimepolyglot.localizers.absolute
 
 import dev.mmauro.datetimepolyglot.LOCALE_ENGLISH
 import dev.mmauro.datetimepolyglot.TEST_PLATFORM
-import dev.mmauro.datetimepolyglot.TestPlatform
-import dev.mmauro.datetimepolyglot.TestPlatform.Android
 import dev.mmauro.datetimepolyglot.TestPlatform.Jvm
 import dev.mmauro.datetimepolyglot.noWeb
 import dev.mmauro.datetimepolyglot.shouldBeLocalizedAs
