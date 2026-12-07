@@ -118,7 +118,7 @@ val RelativeDateAbsoluteTimeLocalizerTestFactory = funSpec {
                     LocalDateTime.parse("2026-01-06T15:00:00"),
                     "martedì prossimo alle ore 15:00",
                 ),
-            ) { (localizer, localDateTime, expected) ->
+            ) { [localizer, localDateTime, expected] ->
                 localizer.localizeAndTestNextTick(localDateTime, REFERENCE).value shouldBeLocalizedAs expected
             }
 

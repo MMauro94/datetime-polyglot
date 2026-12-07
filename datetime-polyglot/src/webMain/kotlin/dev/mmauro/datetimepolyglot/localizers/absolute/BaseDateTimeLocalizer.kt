@@ -3,6 +3,7 @@ package dev.mmauro.datetimepolyglot.localizers.absolute
 import dev.mmauro.datetimepolyglot.PlatformLocale
 import dev.mmauro.datetimepolyglot.localizers.PolyglotDateTimeLocalizer
 import dev.mmauro.datetimepolyglot.utils.joinDateAndTime
+import js.array.ReadonlyArray
 import js.array.asSequence
 import js.intl.DateTimeFormat
 import js.intl.DateTimeFormatPart
@@ -10,16 +11,13 @@ import js.intl.TimeZoneNameFormat
 import js.intl.shortOffset
 import js.objects.unsafeJso
 import kotlinx.datetime.TimeZone
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.JsArray
 
-@OptIn(ExperimentalWasmJsInterop::class)
 internal class BaseDateTimeLocalizer<T>(
     private val dateOptions: DateOptions,
     private val timeOptions: TimeOptions<*>,
     private val timeZone: TimeZone?,
     private val locale: PlatformLocale,
-    private val formatToParts: DateTimeFormat.(T) -> JsArray<out DateTimeFormatPart>,
+    private val formatToParts: DateTimeFormat.(T) -> ReadonlyArray<out DateTimeFormatPart>,
     private val partMapper: (DateTimeFormatPart) -> String = { it.value },
 ) : PolyglotDateTimeLocalizer<T> {
 

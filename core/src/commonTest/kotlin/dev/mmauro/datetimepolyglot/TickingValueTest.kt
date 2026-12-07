@@ -47,7 +47,7 @@ class TickingValueTest : FunSpec(
                     TickingValue("y", null),
                     TickingValue("xy", null),
                 ),
-            ) { (t1, t2, expected) ->
+            ) { [t1, t2, expected] ->
                 t1.combine(t2, transform = { a, b -> a + b }) shouldBe expected
             }
         }
@@ -75,7 +75,7 @@ class TickingValueTest : FunSpec(
                     null,
                     TickingValue("hallo", null),
                 ),
-            ) { (tickingValue, nextTick, expected) ->
+            ) { [tickingValue, nextTick, expected] ->
                 tickingValue.withNextTickAtMost(nextTick = nextTick) shouldBe expected
             }
         }
@@ -90,10 +90,10 @@ class TickingValueTest : FunSpec(
                 ),
                 tuple(
                     TickingValue("hallo", null),
-                    { it.uppercase() },
+                    { value: String -> value.uppercase() },
                     TickingValue("HALLO", null),
                 ),
-            ) { (tickingValue, transformation, expected) ->
+            ) { [tickingValue, transformation, expected] ->
                 tickingValue.map(transformation) shouldBe expected
             }
         }
@@ -121,7 +121,7 @@ class TickingValueTest : FunSpec(
                     TickingValue("welt", null),
                     TickingValue("welt", null),
                 ),
-            ) { (t1, t2, expected) ->
+            ) { [t1, t2, expected] ->
                 t1.flatMap { t2 } shouldBe expected
             }
         }

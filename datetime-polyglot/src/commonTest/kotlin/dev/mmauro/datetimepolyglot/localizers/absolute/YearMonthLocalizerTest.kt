@@ -1,6 +1,8 @@
 package dev.mmauro.datetimepolyglot.localizers.absolute
 
 import dev.mmauro.datetimepolyglot.LOCALE_ENGLISH
+import dev.mmauro.datetimepolyglot.TEST_PLATFORM
+import dev.mmauro.datetimepolyglot.TestPlatform.Jvm
 import dev.mmauro.datetimepolyglot.noWeb
 import dev.mmauro.datetimepolyglot.shouldBeLocalizedAs
 import dev.mmauro.datetimepolyglot.styles.EraStyle
@@ -23,7 +25,10 @@ val YearMonthLocalizerTestFactory = funSpec {
             )
             YearMonth(123, Month.MARCH).localize(options, LOCALE_ENGLISH) shouldBeLocalizedAs when (this) {
                 YearStyle.NUMERIC -> "March 123"
-                YearStyle.NUMERIC_2_DIGITS -> "March 23"
+                YearStyle.NUMERIC_2_DIGITS ->  when (TEST_PLATFORM) {
+                    is Jvm -> "March ’23"
+                    else -> "March 23"
+                }
                 YearStyle.NUMERIC_PADDED_4_DIGITS -> "March 0123"
             }
         }

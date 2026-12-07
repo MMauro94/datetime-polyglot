@@ -70,7 +70,7 @@ val DynamicZonedYearLocalizerTestFactory = funSpec {
                     Zoned(2020, TimeZone.of("Europe/Rome")),
                     TickingValue("2020 AD, Europe/Rome", nextTick = null),
                 ),
-            ) { (localizer, zonedYear, expected) ->
+            ) { [localizer, zonedYear, expected] ->
                 localizer.localizeAndTestNextTick(zonedYear, NOW) shouldBeLocalizedAs expected
             }
         }
@@ -104,7 +104,7 @@ val DynamicZonedYearLocalizerTestFactory = funSpec {
                 Zoned(2025, TimeZone.UTC),
                 TickingValue("last yr., UTC", nextTick = 214.days),
             ),
-        ) { (localizer, year, expected) ->
+        ) { [localizer, year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW) shouldBeLocalizedAs expected
         }
     }
@@ -128,7 +128,7 @@ val DynamicZonedYearLocalizerTestFactory = funSpec {
             Zoned(2026, TimeZone.of("America/New_York")) to "quest’anno, America/New_York",
             Zoned(2031, TimeZone.of("America/Los_Angeles")) to "tra 5 anni, America/Los_Angeles",
             Zoned(2032, TimeZone.of("Europe/Lisbon")) to "2032, Europe/Lisbon",
-        ) { (year, expected) ->
+        ) { [year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW).value shouldBeLocalizedAs expected
         }
     }

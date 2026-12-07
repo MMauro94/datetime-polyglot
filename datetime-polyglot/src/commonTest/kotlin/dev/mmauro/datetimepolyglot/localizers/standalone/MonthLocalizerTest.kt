@@ -56,7 +56,7 @@ val MonthLocalizerTestFactory = funSpec {
             MonthStyle.NUMERIC_PADDED_2_DIGITS to listOf("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"),
             MonthStyle.NARROW to listOf("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"),
             MonthStyle.ABBREVIATED to listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
-        ) { (style, expected) ->
+        ) { [style, expected] ->
             Month.entries.map { it.localize(MonthOptions(style = style), LOCALE_ENGLISH) } shouldBe expected
         }
     }

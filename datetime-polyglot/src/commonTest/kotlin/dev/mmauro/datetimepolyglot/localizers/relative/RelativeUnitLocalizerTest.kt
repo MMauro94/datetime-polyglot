@@ -137,7 +137,7 @@ class RelativeUnitLocalizerTest : FunSpec({
             LOCALE_ENGLISH to "now",
             LOCALE_ITALIAN to "ora",
             LOCALE_POLISH to "teraz",
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             val localizer = RelativeUnitLocalizer(style = RelativeUnitStyle.LONG, locale)
             localizer.localizeNow() shouldBe expected
         }

@@ -6,14 +6,12 @@ import dev.mmauro.datetimepolyglot.toPlainDateTime
 import js.intl.DateTimeFormat
 import js.temporal.PlainDateTime
 import kotlinx.datetime.LocalDateTime
-import kotlin.js.ExperimentalWasmJsInterop
 
 public actual class LocalDateTimeLocalizer actual constructor(
     options: LocalDateTimeOptions,
     locale: PlatformLocale,
 ) : PolyglotDateTimeLocalizer<LocalDateTime> {
 
-    @OptIn(ExperimentalWasmJsInterop::class)
     private val baseDateTimeLocalizer = BaseDateTimeLocalizer<PlainDateTime>(
         dateOptions = options.dateOptions,
         timeOptions = options.timeOptions,

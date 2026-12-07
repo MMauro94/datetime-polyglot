@@ -55,7 +55,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ITALIAN, LocalDate(2025, Month.DECEMBER, 28), "3 giorni fa"),
                     tuple(LOCALE_ITALIAN, LocalDate(2026, Month.JANUARY, 15), "tra 15 giorni"),
                     tuple(LOCALE_ITALIAN, LocalDate(2027, Month.JULY, 9), "tra 555 giorni"),
-                ) { (locale, localDate, expected) ->
+                ) { [locale, localDate, expected] ->
                     RelativeLocalDateLocalizer(locale = locale).localizeAndTestNextTick(localDate, REFERENCE).value shouldBe expected
                 }
             }
@@ -68,7 +68,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ENGLISH, LocalDate(2026, Month.JANUARY, 1), "tomorrow"),
                     tuple(LOCALE_ITALIAN, LocalDate(2025, Month.DECEMBER, 29), "l’altro ieri"),
                     tuple(LOCALE_ITALIAN, LocalDate(2026, Month.JANUARY, 2), "dopodomani"),
-                ) { (locale, localDate, expected) ->
+                ) { [locale, localDate, expected] ->
                     RelativeLocalDateLocalizer(locale = locale).localizeAndTestNextTick(localDate, REFERENCE).value shouldBe expected
                 }
             }
@@ -88,7 +88,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                     // Italian's first day of week is Monday
                     tuple(LOCALE_ITALIAN, LocalDate(2026, Month.JANUARY, 5), "lunedì prossimo"),
                     tuple(LOCALE_ITALIAN, LocalDate(2026, Month.JANUARY, 7), "mercoledì prossimo"),
-                ) { (locale, localDate, expected) ->
+                ) { [locale, localDate, expected] ->
                     val localizer = RelativeLocalDateLocalizer(
                         locale = locale,
                         options = RelativeLocalDateOptions(useRelativeDayOfWeek = true),
@@ -101,7 +101,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                 withTests(
                     true to "next Sunday",
                     false to "in 4 days",
-                ) { (useRelativeDayOfWeek, expected) ->
+                ) { [useRelativeDayOfWeek, expected] ->
                     val localizer = RelativeLocalDateLocalizer(
                         locale = LOCALE_ENGLISH,
                         options = RelativeLocalDateOptions(useRelativeDayOfWeek = useRelativeDayOfWeek),
@@ -116,7 +116,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                     LOCALE_ENGLISH to "1,234,567",
                     LOCALE_ITALIAN to "1.234.567",
                     getLocaleFromTag("hi") to "12,34,567",
-                ) { (locale, expected) ->
+                ) { [locale, expected] ->
                     val localDate = REFERENCE_DATE - DatePeriod(days = 1_234_567)
                     RelativeLocalDateLocalizer(locale = locale).localizeAndTestNextTick(localDate, REFERENCE).value shouldContain expected
                 }
@@ -141,7 +141,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                             else -> "in 10d"
                         },
                     ),
-                ) { (style, days, expected) ->
+                ) { [style, days, expected] ->
                     val localizer = RelativeLocalDateLocalizer(
                         locale = LOCALE_ENGLISH,
                         options = RelativeLocalDateOptions(style = style, useRelativeDayOfWeek = true),
@@ -179,7 +179,7 @@ val RelativeLocalDateLocalizerTestFactory = funSpec {
                         Zoned(Instant.parse("2025-12-28T06:00:00Z"), TimeZone.UTC),
                         2.days + 18.hours,
                     ),
-                ) { (now, expected) ->
+                ) { [now, expected] ->
                     localizer.localizeAndTestNextTick(date, now).nextTick shouldBe expected
                 }
             }

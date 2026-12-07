@@ -48,7 +48,7 @@ val DynamicYearLocalizerTestFactory = funSpec {
                     2020,
                     TickingValue("2020 AD", nextTick = null),
                 ),
-            ) { (localizer, year, expected) ->
+            ) { [localizer, year, expected] ->
                 localizer.localizeAndTestNextTick(year, NOW) shouldBe expected
             }
         }
@@ -72,7 +72,7 @@ val DynamicYearLocalizerTestFactory = funSpec {
                 2025,
                 TickingValue("last yr.", nextTick = 214.days),
             ),
-        ) { (localizer, year, expected) ->
+        ) { [localizer, year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW) shouldBe expected
         }
     }
@@ -89,7 +89,7 @@ val DynamicYearLocalizerTestFactory = funSpec {
             2026 to "quest’anno",
             2031 to "tra 5 anni",
             2032 to "2032",
-        ) { (year, expected) ->
+        ) { [year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW).value shouldBe expected
         }
     }

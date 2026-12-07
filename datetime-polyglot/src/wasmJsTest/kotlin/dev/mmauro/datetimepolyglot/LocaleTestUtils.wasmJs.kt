@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package dev.mmauro.datetimepolyglot
 
 // JS doesn't expose a list of locales, let's just provide short list for now

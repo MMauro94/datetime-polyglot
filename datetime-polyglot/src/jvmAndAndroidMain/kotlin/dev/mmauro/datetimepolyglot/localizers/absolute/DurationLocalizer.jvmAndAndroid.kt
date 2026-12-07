@@ -18,7 +18,7 @@ public actual class DurationLocalizer actual constructor(
     actual override fun localize(value: Duration): String {
         return value.internalLocalize(options, locale) { filteredUnits ->
             val measures = filteredUnits
-                .mapIndexed { i, (value, unit) -> Measure(if (i == 0) value else value.absoluteValue, unit.toIcuTimeUnit()) }
+                .mapIndexed { i, [value, unit] -> Measure(if (i == 0) value else value.absoluteValue, unit.toIcuTimeUnit()) }
 
             @Suppress("SpreadOperator")
             measureFormat.formatMeasures(*measures.toTypedArray())

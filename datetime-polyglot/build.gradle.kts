@@ -48,8 +48,8 @@ kotlin {
         }
 
         webTest.dependencies {
-            implementation(npm("@js-joda/timezone", "2.25.1"))
-            implementation(npm("weekstart", "2.0.0"))
+            npm("@js-joda/timezone", "3.2.1")
+            npm("weekstart", "2.0.0")
         }
     }
 }
