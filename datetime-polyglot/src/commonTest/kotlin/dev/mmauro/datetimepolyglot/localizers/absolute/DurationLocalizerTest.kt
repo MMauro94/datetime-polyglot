@@ -54,7 +54,7 @@ val DurationLocalizerTestFactory = funSpec {
                     maxUnits = maxUnits,
                     style = DurationStyle.WIDE,
                 )
-                test(options.toString()) {
+                test("omitZeros=$omitZeros, minUnit=$minUnit, maxUnits=$maxUnits") {
                     duration.localize(options, locale) shouldBeLocalizedAs expected
                 }
             }

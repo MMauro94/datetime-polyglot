@@ -33,7 +33,11 @@ kotlin {
     }
     android {
         namespace = "dev.mmauro.datetimepolyglot" + project.takeIf { !it.isMain() }?.let { ".${it.name}" }.orEmpty()
-        compileSdk = libs.findVersion("android.compileSdk").get().toString().toInt()
+        compileSdk {
+            version = release(libs.findVersion("android.compileSdk").get().toString().toInt()) {
+                minorApiLevel = libs.findVersion("android.compileSdk.minorApiLevel").get().toString().toInt()
+            }
+        }
         minSdk = libs.findVersion("android.minSdk").get().toString().toInt()
 
         withJava() // enable java compilation support
@@ -77,8 +81,4 @@ kotlin {
     }
 
     applyDefaultHierarchyTemplate()
-}
-
-project.plugins.withType<NodeJsPlugin> {
-    project.the<NodeJsEnvSpec>().version = "26.2.0"
 }

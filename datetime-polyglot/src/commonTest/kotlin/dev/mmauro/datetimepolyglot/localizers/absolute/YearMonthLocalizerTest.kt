@@ -25,7 +25,7 @@ val YearMonthLocalizerTestFactory = funSpec {
             )
             YearMonth(123, Month.MARCH).localize(options, LOCALE_ENGLISH) shouldBeLocalizedAs when (this) {
                 YearStyle.NUMERIC -> "March 123"
-                YearStyle.NUMERIC_2_DIGITS ->  when (TEST_PLATFORM) {
+                YearStyle.NUMERIC_2_DIGITS -> when (TEST_PLATFORM) {
                     is Jvm -> "March ’23"
                     else -> "March 23"
                 }

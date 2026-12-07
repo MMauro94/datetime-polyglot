@@ -1,8 +1,9 @@
 [versions]
 android-minSdk = "28"
 android-compileSdk = "37"
+android-compileSdk-minorApiLevel = "2"
 androidx-annotationJvm = "1.11.0"
-agp = "9.5.3"
+agp = "9.3.3"
 compose = "1.13.0"
 detekt = "2.0.0-alpha.7"
 dokka = "2.3.0"
