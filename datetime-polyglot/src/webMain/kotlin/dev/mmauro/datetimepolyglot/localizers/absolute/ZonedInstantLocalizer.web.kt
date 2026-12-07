@@ -6,7 +6,6 @@ import dev.mmauro.datetimepolyglot.localizers.PolyglotDateTimeZonedLocalizer
 import dev.mmauro.datetimepolyglot.styles.TimeZoneStyle
 import dev.mmauro.datetimepolyglot.toJsInstant
 import js.intl.DateTimeFormat
-import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.time.Instant
 import js.temporal.Instant as JsInstant
 
@@ -15,7 +14,6 @@ public actual class ZonedInstantLocalizer actual constructor(
     private val locale: PlatformLocale,
 ) : PolyglotDateTimeZonedLocalizer<Instant> {
 
-    @OptIn(ExperimentalWasmJsInterop::class)
     actual override fun localize(value: Zoned<Instant>): String {
         val baseDateTimeLocalizer = BaseDateTimeLocalizer<JsInstant>(
             dateOptions = options.dateOptions,

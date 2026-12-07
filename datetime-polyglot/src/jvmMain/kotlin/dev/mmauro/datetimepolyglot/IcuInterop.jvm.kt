@@ -192,7 +192,7 @@ private fun DurationStyle.toIcuFormatWidth() = when (this) {
 
 // LOCALE
 internal actual fun PlatformLocale.getDefaultHourCycle(): HourCycle {
-    return when (DateTimePatternGenerator.getInstance(this).defaultHourCycle) {
+    return when (checkNotNull(DateTimePatternGenerator.getInstance(this).defaultHourCycle) { "null default hour cycle for $this" }) {
         IcuDateFormat.HourCycle.HOUR_CYCLE_11 -> HourCycle.HOURS_11
         IcuDateFormat.HourCycle.HOUR_CYCLE_12 -> HourCycle.HOURS_12
         IcuDateFormat.HourCycle.HOUR_CYCLE_23 -> HourCycle.HOURS_23

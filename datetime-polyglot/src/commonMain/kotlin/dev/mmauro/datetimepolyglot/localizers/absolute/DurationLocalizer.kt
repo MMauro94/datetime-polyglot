@@ -93,10 +93,10 @@ internal fun Duration.internalLocalize(
 
     val units = options.detectUnits(this)
 
-    val filteredUnits = units.filter { (value) -> !options.omitZeros || value != 0L }
+    val filteredUnits = units.filter { [value] -> !options.omitZeros || value != 0L }
         .ifEmpty { listOf(units.last()) }
 
-    if (filteredUnits.all { (value) -> value == 0L }) {
+    if (filteredUnits.all { [value] -> value == 0L }) {
         options.ifZeroLocalization(locale)?.let { return it }
     }
     return localizeBlock(filteredUnits)

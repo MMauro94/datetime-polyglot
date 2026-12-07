@@ -55,7 +55,7 @@ val RelativeDurationLocalizerTestFactory = funSpec {
             DurationUnit.SECONDS to TickingValue("in 1 minute", nextTick = 3.seconds + 1.nanoseconds),
             DurationUnit.MINUTES to TickingValue("in 1 minute", nextTick = 3.seconds + 1.nanoseconds),
             DurationUnit.HOURS to TickingValue("in 0 hours", nextTick = 1.hours + 1.minutes + 3.seconds),
-        ) { (unit, expected) ->
+        ) { [unit, expected] ->
             val localizer = RelativeDurationLocalizer(
                 options = RelativeDurationOptions(minUnit = unit),
                 locale = LOCALE_ENGLISH,
@@ -83,7 +83,7 @@ val RelativeDurationLocalizerTestFactory = funSpec {
                 value = "in 183,904 seconds",
                 nextTick = 250.milliseconds + 1.nanoseconds,
             ),
-        ) { (unit, expected) ->
+        ) { [unit, expected] ->
             val localizer = RelativeDurationLocalizer(
                 options = RelativeDurationOptions(maxUnit = unit),
                 locale = LOCALE_ENGLISH,
@@ -114,7 +114,7 @@ val RelativeDurationLocalizerTestFactory = funSpec {
             withTests(
                 DurationUnit.SECONDS to "now",
                 DurationUnit.MINUTES to "in 0 minutes",
-            ) { (minUnit, expected) ->
+            ) { [minUnit, expected] ->
                 val localizer = RelativeDurationLocalizer(
                     options = RelativeDurationOptions(minUnit = minUnit),
                     locale = LOCALE_ENGLISH,

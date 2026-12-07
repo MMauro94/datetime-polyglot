@@ -40,7 +40,7 @@ val RelativeYearLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ITALIAN, 1990, "36 anni fa"),
                     tuple(LOCALE_ITALIAN, 2020, "6 anni fa"),
                     tuple(LOCALE_ITALIAN, 2030, "tra 4 anni"),
-                ) { (locale, year, expected) ->
+                ) { [locale, year, expected] ->
                     RelativeYearLocalizer(locale = locale).localizeAndTestNextTick(year, REFERENCE).value shouldBe expected
                 }
             }
@@ -54,7 +54,7 @@ val RelativeYearLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ITALIAN, 2025, "anno scorso"),
                     tuple(LOCALE_ITALIAN, 2026, "quest’anno"),
                     tuple(LOCALE_ITALIAN, 2027, "anno prossimo"),
-                ) { (locale, year, expected) ->
+                ) { [locale, year, expected] ->
                     RelativeYearLocalizer(locale = locale).localizeAndTestNextTick(year, REFERENCE).value shouldBe expected
                 }
             }
@@ -65,7 +65,7 @@ val RelativeYearLocalizerTestFactory = funSpec {
                     LOCALE_ENGLISH to "in 1,000,000 years",
                     LOCALE_ITALIAN to "tra 1.000.000 anni",
                     getLocaleFromTag("hi") to "10,00,000 वर्ष में",
-                ) { (locale, expected) ->
+                ) { [locale, expected] ->
                     RelativeYearLocalizer(locale = locale).localizeAndTestNextTick(1_002_026, REFERENCE).value shouldBe expected
                 }
             }
@@ -102,7 +102,7 @@ val RelativeYearLocalizerTestFactory = funSpec {
                     tuple(emptySet(), 2025, "1 year ago"),
                     tuple(setOf(RelativeDirection.LAST), 2025, "last year"),
                     tuple(setOf(RelativeDirection.LAST), 2027, "in 1 year"),
-                ) { (allowedDirections, year, expected) ->
+                ) { [allowedDirections, year, expected] ->
                     val localizer = RelativeYearLocalizer(
                         locale = LOCALE_ENGLISH,
                         options = RelativeYearOptions(allowedDirections = allowedDirections),

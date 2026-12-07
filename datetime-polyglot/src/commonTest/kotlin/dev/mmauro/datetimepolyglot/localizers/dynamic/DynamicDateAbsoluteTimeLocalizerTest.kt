@@ -70,7 +70,7 @@ val DynamicDateAbsoluteTimeLocalizerTestFactory = funSpec {
                     LocalDateTime.parse("2026-06-25T00:00:10"),
                     TickingValue("Jun 25, 2026, 12:00:10 AM", nextTick = 14.days),
                 ),
-            ) { (formatter, localDateTime, expected) ->
+            ) { [formatter, localDateTime, expected] ->
                 formatter.localizeAndTestNextTick(localDateTime, NOW) shouldBeLocalizedAs expected
             }
         }
@@ -105,7 +105,7 @@ val DynamicDateAbsoluteTimeLocalizerTestFactory = funSpec {
                 LocalDateTime.parse("2026-05-26T15:00:00"),
                 TickingValue("6 days ago, 3:00 PM", nextTick = 1.days),
             ),
-        ) { (localizer, localDateTime, expected) ->
+        ) { [localizer, localDateTime, expected] ->
             localizer.localizeAndTestNextTick(localDateTime, NOW) shouldBeLocalizedAs expected
         }
     }
@@ -128,7 +128,7 @@ val DynamicDateAbsoluteTimeLocalizerTestFactory = funSpec {
             LocalDateTime.parse("2026-06-01T12:00:00") to "oggi, 12:00",
             LocalDateTime.parse("2026-06-15T13:00:00") to "tra 14 giorni, 13:00",
             LocalDateTime.parse("2026-06-16T14:00:00") to "16 giu 2026, 14:00",
-        ) { (localDateTime, expected) ->
+        ) { [localDateTime, expected] ->
             localizer.localizeAndTestNextTick(localDateTime, NOW).value shouldBeLocalizedAs expected
         }
     }

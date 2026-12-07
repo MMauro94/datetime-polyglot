@@ -45,7 +45,7 @@ val RelativeYearMonthLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ITALIAN, YearMonth(2023, Month.APRIL), "36 mesi fa"),
                     tuple(LOCALE_ITALIAN, YearMonth(2025, Month.OCTOBER), "6 mesi fa"),
                     tuple(LOCALE_ITALIAN, YearMonth(2026, Month.AUGUST), "tra 4 mesi"),
-                ) { (locale, yearMonth, expected) ->
+                ) { [locale, yearMonth, expected] ->
                     RelativeYearMonthLocalizer(locale = locale).localizeAndTestNextTick(yearMonth, REFERENCE).value shouldBe expected
                 }
             }
@@ -59,7 +59,7 @@ val RelativeYearMonthLocalizerTestFactory = funSpec {
                     tuple(LOCALE_ITALIAN, YearMonth(2026, Month.MARCH), "mese scorso"),
                     tuple(LOCALE_ITALIAN, YearMonth(2026, Month.APRIL), "questo mese"),
                     tuple(LOCALE_ITALIAN, YearMonth(2026, Month.MAY), "mese prossimo"),
-                ) { (locale, yearMonth, expected) ->
+                ) { [locale, yearMonth, expected] ->
                     RelativeYearMonthLocalizer(locale = locale).localizeAndTestNextTick(yearMonth, REFERENCE).value shouldBe expected
                 }
             }
@@ -70,7 +70,7 @@ val RelativeYearMonthLocalizerTestFactory = funSpec {
                     LOCALE_ENGLISH to "in 1,000,000 months",
                     LOCALE_ITALIAN to "tra 1.000.000 mesi",
                     getLocaleFromTag("hi") to "10,00,000 माह में",
-                ) { (locale, expected) ->
+                ) { [locale, expected] ->
                     val yearMonth = YearMonth(2026, Month.APRIL).plus(1_000_000, DateTimeUnit.MONTH)
                     RelativeYearMonthLocalizer(locale = locale).localizeAndTestNextTick(yearMonth, REFERENCE).value shouldBe expected
                 }

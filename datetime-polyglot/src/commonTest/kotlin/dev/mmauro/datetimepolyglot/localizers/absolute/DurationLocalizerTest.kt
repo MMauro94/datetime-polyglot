@@ -161,7 +161,7 @@ val DurationLocalizerTestFactory = funSpec {
                 DurationStyle.NARROW to "1h 5m",
                 DurationStyle.SHORT to "1 hr, 5 min",
                 DurationStyle.WIDE to "1 hour, 5 minutes",
-            ) { (durationWidth, expected) ->
+            ) { [durationWidth, expected] ->
                 (1.hours + 5.minutes).localize(
                     options = DurationOptions(style = durationWidth),
                     locale = LOCALE_ENGLISH,
@@ -187,7 +187,7 @@ val DurationLocalizerTestFactory = funSpec {
                 LOCALE_ENGLISH to "1 hour, 5 minutes",
                 LOCALE_ITALIAN to "1 ora e 5 minuti",
                 LOCALE_POLISH to "1 godzina i 5 minut",
-            ) { (locale, expected) ->
+            ) { [locale, expected] ->
                 (1.hours + 5.minutes).localize(locale = locale) shouldBeLocalizedAs expected
             }
         }
@@ -204,7 +204,7 @@ val DurationLocalizerTestFactory = funSpec {
                     is Android if platform.sdk <= 28 -> "-1 ore e 5 minuti"
                     else -> "-1 ora e 5 minuti"
                 },
-            ) { (locale, expected) ->
+            ) { [locale, expected] ->
                 (-(1.hours + 5.minutes)).localize(locale = locale) shouldBeLocalizedAs expected
             }
         }

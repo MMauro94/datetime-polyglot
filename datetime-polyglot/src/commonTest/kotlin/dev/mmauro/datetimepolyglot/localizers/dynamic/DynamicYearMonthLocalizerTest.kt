@@ -55,7 +55,7 @@ val DynamicYearMonthLocalizerTestFactory = funSpec {
                     YearMonth(2020, Month.APRIL),
                     TickingValue("April 2020", nextTick = null),
                 ),
-            ) { (localizer, yearMonth, expected) ->
+            ) { [localizer, yearMonth, expected] ->
                 localizer.localizeAndTestNextTick(yearMonth, NOW) shouldBe expected
             }
         }
@@ -85,7 +85,7 @@ val DynamicYearMonthLocalizerTestFactory = funSpec {
                 YearMonth(2026, Month.MAY),
                 TickingValue("last mo.", nextTick = 30.days),
             ),
-        ) { (localizer, year, expected) ->
+        ) { [localizer, year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW) shouldBe expected
         }
     }
@@ -106,7 +106,7 @@ val DynamicYearMonthLocalizerTestFactory = funSpec {
             YearMonth(2026, Month.JUNE) to "questo mese",
             YearMonth(2026, Month.NOVEMBER) to "tra 5 mesi",
             YearMonth(2026, Month.DECEMBER) to "dicembre 2026",
-        ) { (year, expected) ->
+        ) { [year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW).value shouldBe expected
         }
     }

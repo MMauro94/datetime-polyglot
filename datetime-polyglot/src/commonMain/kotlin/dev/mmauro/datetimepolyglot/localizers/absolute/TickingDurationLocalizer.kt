@@ -72,7 +72,7 @@ public class TickingDurationLocalizer(
 
         return TickingValue(
             value = durationLocalizer.localize(if (options.abs) value.absoluteValue else value),
-            nextTick = units.minOf { (_, unit) -> value.remainderUntilNextUnitBoundary(unit) },
+            nextTick = units.minOf { [_, unit] -> value.remainderUntilNextUnitBoundary(unit) },
         )
     }
 

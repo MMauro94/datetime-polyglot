@@ -60,7 +60,7 @@ class RelativeDateOfWeekTest : FunSpec({
             getLocaleFromTag("it-Latn-IT-u-ca-gregory-fw-mon-hc-h23") to "mer. scorso",
             getLocaleFromTag("en-US-u-ca-gregory-hc-h12-nu-latn") to "last Wed.",
             getLocaleFromTag("en-GB-u-ca-gregory-hc-h12-nu-latn") to "last Wed",
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             val localized = localizeRelativeDayOfWeek(
                 locale = locale,
                 style = RelativeUnitStyle.SHORT,

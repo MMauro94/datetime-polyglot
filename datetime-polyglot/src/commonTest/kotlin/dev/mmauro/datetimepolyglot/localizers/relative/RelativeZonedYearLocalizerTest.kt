@@ -62,7 +62,7 @@ val RelativeZonedYearLocalizerTestFactory = funSpec {
                 ),
                 TickingValue("quest’anno, Ora dell’Europa centrale", nextTick = 275.days),
             ),
-        ) { (localizer, localDateTime, expected) ->
+        ) { [localizer, localDateTime, expected] ->
             localizer.localizeAndTestNextTick(localDateTime, REFERENCE) shouldBe expected
         }
     }

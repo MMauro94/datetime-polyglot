@@ -21,88 +21,90 @@ import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 
-class DurationTest : FunSpec({
-    context("unitPart") {
-        val duration = 69.days + 13.hours + 40.minutes + 21.seconds + 320.milliseconds + 255.microseconds + 420.nanoseconds
-        withData(
-            DurationUnit.DAYS to 69,
-            DurationUnit.HOURS to 13,
-            DurationUnit.MINUTES to 40,
-            DurationUnit.SECONDS to 21,
-            DurationUnit.MILLISECONDS to 320,
-            DurationUnit.MICROSECONDS to 255,
-            DurationUnit.NANOSECONDS to 420,
-        ) { (unit, expected) ->
-            withClue("positive duration") {
-                duration.unitPart(unit) shouldBe expected.toLong()
-            }
-
-            withClue("negative duration") {
-                (-duration).unitPart(unit) shouldBe -expected.toLong()
-            }
-        }
-
-        context("zero duration") {
-            withData(DurationUnit.entries) { unit ->
-                Duration.ZERO.unitPart(unit) shouldBe 0
-            }
-        }
-    }
-
-    context("remainderUntilNextUnitBoundary") {
-        context("positive values") {
+class DurationTest : FunSpec(
+    {
+        context("unitPart") {
+            val duration = 69.days + 13.hours + 40.minutes + 21.seconds + 320.milliseconds + 255.microseconds + 420.nanoseconds
             withData(
-                nameFn = { "${it.a}, ${it.b} -> ${it.c}" },
-                tuple(1.hours, DurationUnit.MINUTES, 1.nanoseconds),
-                tuple(3.hours + 20.minutes, DurationUnit.HOURS, 20.minutes + 1.nanoseconds),
-                tuple(1.hours, DurationUnit.HOURS, 1.nanoseconds),
-                tuple(5.seconds + 230.milliseconds, DurationUnit.SECONDS, 230.milliseconds + 1.nanoseconds),
-                tuple(5.seconds, DurationUnit.MILLISECONDS, 1.nanoseconds),
-                tuple(5.minutes, DurationUnit.HOURS, 1.hours + 5.minutes),
-                tuple(5.minutes, DurationUnit.DAYS, 1.days + 5.minutes),
-            ) { (duration, unit, expected) ->
-                duration.getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
+                DurationUnit.DAYS to 69,
+                DurationUnit.HOURS to 13,
+                DurationUnit.MINUTES to 40,
+                DurationUnit.SECONDS to 21,
+                DurationUnit.MILLISECONDS to 320,
+                DurationUnit.MICROSECONDS to 255,
+                DurationUnit.NANOSECONDS to 420,
+            ) { [unit, expected] ->
+                withClue("positive duration") {
+                    duration.unitPart(unit) shouldBe expected.toLong()
+                }
+
+                withClue("negative duration") {
+                    (-duration).unitPart(unit) shouldBe -expected.toLong()
+                }
             }
-        }
-        context("zero duration") {
-            withData(
-                nameFn = { "${it.first} -> ${it.second}" },
-                DurationUnit.NANOSECONDS to 1.nanoseconds,
-                DurationUnit.MILLISECONDS to 1.milliseconds,
-                DurationUnit.SECONDS to 1.seconds,
-                DurationUnit.MINUTES to 1.minutes,
-                DurationUnit.HOURS to 1.hours,
-                DurationUnit.DAYS to 1.days,
-            ) { (unit, expected) ->
-                Duration.ZERO.getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
-            }
-        }
-        context("negative values") {
-            withData(
-                nameFn = { "${it.a}, ${it.b} -> ${it.c}" },
-                tuple(1.hours, DurationUnit.MINUTES, 1.minutes),
-                tuple(1.hours + 20.minutes, DurationUnit.HOURS, 40.minutes),
-                tuple(1.hours, DurationUnit.HOURS, 1.hours),
-                tuple(5.seconds + 230.milliseconds, DurationUnit.SECONDS, 770.milliseconds),
-                tuple(5.seconds, DurationUnit.MILLISECONDS, 1.milliseconds),
-                tuple(5.minutes, DurationUnit.HOURS, 55.minutes),
-                tuple(5.minutes, DurationUnit.DAYS, 23.hours + 55.minutes),
-            ) { (duration, unit, expected) ->
-                (-duration).getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
+
+            context("zero duration") {
+                withData(DurationUnit.entries) { unit ->
+                    Duration.ZERO.unitPart(unit) shouldBe 0
+                }
             }
         }
 
-        test("check that the desired unit actually changes") {
-            checkAll(
-                iterations = 10_000,
-                Arb.duration(-100.days..100.days),
-                Arb.enum<DurationUnit>(),
-            ) { duration, unit ->
-                duration.getAndTestRemainderUntilNextUnitBoundary(unit)
+        context("remainderUntilNextUnitBoundary") {
+            context("positive values") {
+                withData(
+                    nameFn = { "${it.a}, ${it.b} -> ${it.c}" },
+                    tuple(1.hours, DurationUnit.MINUTES, 1.nanoseconds),
+                    tuple(3.hours + 20.minutes, DurationUnit.HOURS, 20.minutes + 1.nanoseconds),
+                    tuple(1.hours, DurationUnit.HOURS, 1.nanoseconds),
+                    tuple(5.seconds + 230.milliseconds, DurationUnit.SECONDS, 230.milliseconds + 1.nanoseconds),
+                    tuple(5.seconds, DurationUnit.MILLISECONDS, 1.nanoseconds),
+                    tuple(5.minutes, DurationUnit.HOURS, 1.hours + 5.minutes),
+                    tuple(5.minutes, DurationUnit.DAYS, 1.days + 5.minutes),
+                ) { [duration, unit, expected] ->
+                    duration.getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
+                }
+            }
+            context("zero duration") {
+                withData(
+                    nameFn = { "${it.first} -> ${it.second}" },
+                    DurationUnit.NANOSECONDS to 1.nanoseconds,
+                    DurationUnit.MILLISECONDS to 1.milliseconds,
+                    DurationUnit.SECONDS to 1.seconds,
+                    DurationUnit.MINUTES to 1.minutes,
+                    DurationUnit.HOURS to 1.hours,
+                    DurationUnit.DAYS to 1.days,
+                ) { [unit, expected] ->
+                    Duration.ZERO.getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
+                }
+            }
+            context("negative values") {
+                withData(
+                    nameFn = { "${it.a}, ${it.b} -> ${it.c}" },
+                    tuple(1.hours, DurationUnit.MINUTES, 1.minutes),
+                    tuple(1.hours + 20.minutes, DurationUnit.HOURS, 40.minutes),
+                    tuple(1.hours, DurationUnit.HOURS, 1.hours),
+                    tuple(5.seconds + 230.milliseconds, DurationUnit.SECONDS, 770.milliseconds),
+                    tuple(5.seconds, DurationUnit.MILLISECONDS, 1.milliseconds),
+                    tuple(5.minutes, DurationUnit.HOURS, 55.minutes),
+                    tuple(5.minutes, DurationUnit.DAYS, 23.hours + 55.minutes),
+                ) { [duration, unit, expected] ->
+                    (-duration).getAndTestRemainderUntilNextUnitBoundary(unit) shouldBe expected
+                }
+            }
+
+            test("check that the desired unit actually changes") {
+                checkAll(
+                    iterations = 10_000,
+                    Arb.duration(-100.days..100.days),
+                    Arb.enum<DurationUnit>(),
+                ) { duration, unit ->
+                    duration.getAndTestRemainderUntilNextUnitBoundary(unit)
+                }
             }
         }
-    }
-})
+    },
+)
 
 // IDE complains if we don't put the else, but then the compiler produces a warning if we put it. Let's suppress that warning.
 // RC is that DurationUnit is declared as an expect enum - https://youtrack.jetbrains.com/issue/KT-38750

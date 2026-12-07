@@ -56,7 +56,7 @@ val DynamicLocalDateLocalizerTestFactory = funSpec {
                     LocalDate(2020, Month.APRIL, 14),
                     TickingValue("Apr 14, 2020", nextTick = null),
                 ),
-            ) { (localizer, yearMonth, expected) ->
+            ) { [localizer, yearMonth, expected] ->
                 localizer.localizeAndTestNextTick(yearMonth, NOW) shouldBe expected
             }
         }
@@ -86,7 +86,7 @@ val DynamicLocalDateLocalizerTestFactory = funSpec {
                 LocalDate(2026, Month.MAY, 25),
                 TickingValue("7 days ago", nextTick = 1.days),
             ),
-        ) { (localizer, year, expected) ->
+        ) { [localizer, year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW) shouldBe expected
         }
     }
@@ -107,7 +107,7 @@ val DynamicLocalDateLocalizerTestFactory = funSpec {
             LocalDate(2026, Month.JUNE, 1) to "oggi",
             LocalDate(2026, Month.JUNE, 16) to "tra 15 giorni",
             LocalDate(2026, Month.JUNE, 17) to "17 giu 2026",
-        ) { (year, expected) ->
+        ) { [year, expected] ->
             localizer.localizeAndTestNextTick(year, NOW).value shouldBe expected
         }
     }

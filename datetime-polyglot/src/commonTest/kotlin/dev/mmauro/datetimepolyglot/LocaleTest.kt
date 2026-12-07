@@ -13,7 +13,7 @@ class LocaleTest : FunSpec({
             "it-IT" to "it-IT",
             "it-Latn-IT" to "it-Latn-IT",
             "en" to "en",
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             getLocaleFromTag(locale).basePlatformLocale.bcp47LanguageTag shouldBe expected
         }
     }
@@ -24,7 +24,7 @@ class LocaleTest : FunSpec({
             "it" to DayOfWeek.MONDAY,
             "en-IE" to DayOfWeek.MONDAY,
             "it-u-fw-wed" to DayOfWeek.WEDNESDAY,
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             getLocaleFromTag(locale).firstDayOfWeek shouldBe expected
         }
     }
@@ -61,7 +61,7 @@ class LocaleTest : FunSpec({
             "it-Latn-IT" to listOf("it-Latn", "it"),
             "it-IT" to listOf("it"),
             "en" to emptyList(),
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             getLocaleFromTag(locale).rfc4647Lookup().map { it.bcp47LanguageTag }.toList() shouldBe expected
         }
     }

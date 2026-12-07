@@ -42,7 +42,7 @@ public actual class DurationLocalizer actual constructor(
                         DurationStyle.SHORT -> DurationFormatStyle.short
                         DurationStyle.WIDE -> DurationFormatStyle.long
                     }
-                    for ((_, unit) in filteredUnits) {
+                    for ([_, unit] in filteredUnits) {
                         @Suppress("REDUNDANT_ELSE_IN_WHEN")
                         when (unit) {
                             DurationUnit.NANOSECONDS -> this.nanosecondsDisplay = DurationFormatDisplayOption.always
@@ -60,7 +60,7 @@ public actual class DurationLocalizer actual constructor(
 
             durationFormat.format(
                 unsafeJso<Record<DurationFormatUnit, JsInt>> {
-                    for ((value, unit) in filteredUnits) {
+                    for ([value, unit] in filteredUnits) {
                         this[unit.toDurationFormatUnit()] = value.toInt().toJsInt()
                     }
                 },

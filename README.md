@@ -2,7 +2,7 @@
 
 [![GitHub license](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat)](http://www.apache.org/licenses/LICENSE-2.0)
 [![Maven Central Version](https://img.shields.io/maven-central/v/dev.mmauro.datetime-polyglot/datetime-polyglot?strategy=latestProperty)](https://central.sonatype.com/artifact/dev.mmauro.datetime-polyglot/datetime-polyglot)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.20-blue?logo=kotlin)](http://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2FMMauro94%2Fdatetime-polyglot%2Frefs%2Fheads%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.kotlin&logo=kotlin&label=Kotlin)](http://kotlinlang.org)
 [![API reference (KDoc)](https://img.shields.io/badge/API%20Reference-KDoc-blue)](https://datetime-polyglot.mmauro.dev/)
 
 Multiplatform localization library for Kotlin date/time objects, either from stdlib

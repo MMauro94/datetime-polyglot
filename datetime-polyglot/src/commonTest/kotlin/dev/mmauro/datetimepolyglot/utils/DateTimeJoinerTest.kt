@@ -65,7 +65,7 @@ class DateTimeJoinerTest : FunSpec({
             getLocaleFromTag("it-Latn-IT-u-ca-gregory-fw-mon-hc-h23") to "ddddd alle ore ttttt",
             getLocaleFromTag("en-US-u-ca-gregory-hc-h12-nu-latn") to "ddddd at ttttt",
             getLocaleFromTag("es-VE-u-ca-gregory-hc-h12-nu-latn") to "ddddd a las ttttt",
-        ) { (locale, expected) ->
+        ) { [locale, expected] ->
             val localized = joinDateAndTime(
                 locale = locale,
                 style = DateStyle.LONG,

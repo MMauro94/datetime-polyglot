@@ -1,7 +1,6 @@
 package dev.mmauro.datetimepolyglot
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -49,7 +48,7 @@ public fun <T> TickingValueProvider<T>.toFlow(
     timeZone: Flow<TimeZone> = SYSTEM_TIMEZONE,
     maxTick: Duration? = null,
 ): Flow<T> {
-    return combine(clock, timeZone.distinctUntilChanged(), ::Pair).transformLatest { (clock, timeZone) ->
+    return combine(clock, timeZone.distinctUntilChanged(), ::Pair).transformLatest { [clock, timeZone] ->
         collect(clock.clock, timeZone, maxTick, collector = ::emit)
     }
 }

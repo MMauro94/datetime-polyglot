@@ -1,6 +1,10 @@
 package dev.mmauro.datetimepolyglot.localizers.absolute
 
 import dev.mmauro.datetimepolyglot.LOCALE_ENGLISH
+import dev.mmauro.datetimepolyglot.TEST_PLATFORM
+import dev.mmauro.datetimepolyglot.TestPlatform
+import dev.mmauro.datetimepolyglot.TestPlatform.Android
+import dev.mmauro.datetimepolyglot.TestPlatform.Jvm
 import dev.mmauro.datetimepolyglot.noWeb
 import dev.mmauro.datetimepolyglot.shouldBeLocalizedAs
 import dev.mmauro.datetimepolyglot.styles.EraStyle
@@ -17,7 +21,10 @@ val YearLocalizerTestFactory = funSpec {
             val options = YearOptions(yearStyle = this)
             YearLocalizer(options, LOCALE_ENGLISH).localize(YEAR) shouldBeLocalizedAs when (this) {
                 YearStyle.NUMERIC -> "123"
-                YearStyle.NUMERIC_2_DIGITS -> "23"
+                YearStyle.NUMERIC_2_DIGITS -> when (TEST_PLATFORM) {
+                    is Jvm -> "’23"
+                    else -> "23"
+                }
                 YearStyle.NUMERIC_PADDED_4_DIGITS -> "0123"
             }
         }

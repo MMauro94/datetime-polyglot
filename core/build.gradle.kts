@@ -12,7 +12,7 @@ kotlin {
             implementation(kotlinWrappers.js)
         }
         webTest.dependencies {
-            implementation(npm("@js-joda/timezone", "2.25.1"))
+            npm("@js-joda/timezone", "3.2.1")
         }
     }
 }

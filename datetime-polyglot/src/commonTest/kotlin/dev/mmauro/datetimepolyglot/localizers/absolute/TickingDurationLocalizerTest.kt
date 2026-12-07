@@ -86,7 +86,7 @@ class TickingDurationLocalizerTest : FunSpec({
                     55.seconds,
                     TickingValue("aaa", nextTick = 1.minutes + 55.seconds),
                 ),
-            ) { (localizer, duration, expected) ->
+            ) { [localizer, duration, expected] ->
                 localizer.localizeAndTestNextTick(duration) shouldBe expected
             }
         }
