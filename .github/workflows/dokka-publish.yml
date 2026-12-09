@@ -26,7 +26,7 @@ jobs:
 
       # IMPORTANT: Checkout of Dokka branch is done BEFORE generating docs
       - name: Checkout dokka branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: dokka
           path: dokka
