@@ -17,11 +17,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Publish Dokka documentation
-        uses: MMauro94/dokka-versioning-gitver/actions/dokka-publish@v0.1.0
+      - name: Generate Dokka documentation
+        uses: MMauro94/dokka-versioning-gitver/actions/dokka-generate@v0.1.0
 
       - name: "[Debug] List folders in dokka"
-        run: ls -la dokka/stable/*
+        run: ls -la dokka/*/*
 
       - name: "[Debug] List folders in generated docs"
         run: ls -la build/dokka/html/*
