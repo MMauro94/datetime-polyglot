@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
 
       - name: Publish Dokka documentation
-        uses: MMauro94/dokka-versioning-gitver/actions/publish@v0.1.0
+        uses: MMauro94/dokka-versioning-gitver/actions/dokka-publish@v0.1.0
 
       - name: "[Debug] List folders in dokka"
         run: ls -la dokka/stable/*
