@@ -13,7 +13,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("kotlinWrappers") {
-            from("org.jetbrains.kotlin-wrappers:kotlin-wrappers-catalog:2026.12.3")
+            from("org.jetbrains.kotlin-wrappers:kotlin-wrappers-catalog:2026.12.5")
         }
     }
 }
